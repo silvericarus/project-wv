@@ -19,13 +19,17 @@ run/main_scene="uid://bdgwijt52ree4"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
 
-[editor]
+[autoload]
 
-run/main_run_args="--xr-mode off"
+Controls="*uid://3tlbdiow6bis"
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/csg_blockout/plugin.cfg")
+
+[global_group]
+
+suelo_teleport=""
 
 [input]
 

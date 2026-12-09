@@ -46,12 +46,6 @@ func _physics_process(delta: float) -> void:
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and Input.is_action_just_pressed(&"desktop_grab"):
 		_toggle_grab()
 		reach.force_raycast_update()
-		var hit := reach.get_collider() as Node
-
-		if hit == null:
-			print("El rayo no toca nada. Target Position: ", reach.target_position)
-		else:
-			print("El rayo toca: ", hit.get_path(), " | Es XRGrabbable: ", hit is XRGrabbable)
 	_update_reticle()
 
 
@@ -164,7 +158,6 @@ func _place_cube() -> void:
 
 	reach.force_raycast_update()
 	if not reach.is_colliding() or reach.get_collision_normal().y < 0.99:
-		print("Apunta a una superficie horizontal al alcance de la mira.")
 		return
 
 	var cube := cube_scene.instantiate() as XRGrabbable

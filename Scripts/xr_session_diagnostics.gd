@@ -1,7 +1,6 @@
 extends Node
 
 var _openxr: OpenXRInterface
-var _last_state: int = -1
 
 
 func _session_name(state: int) -> String:
@@ -19,13 +18,3 @@ func _ready() -> void:
 		push_warning("XR diagnóstico: OpenXR no está inicializado.")
 		set_process(false)
 		return
-
-	print("XR sistema: ", _openxr.get_system_info())
-
-
-func _process(_delta: float) -> void:
-	var state: int = _openxr.get_session_state()
-	if state != _last_state:
-		_last_state = state
-		print("XR sesión: ", _session_name(state))
-

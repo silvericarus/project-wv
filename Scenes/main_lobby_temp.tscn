@@ -5,9 +5,12 @@
 
 [node name="MainLobbyTemp" type="Node3D" unique_id=1735487650]
 
+[node name="FloorSpawn" type="Marker3D" parent="." unique_id=1873764787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25000072, 0)
+
 [node name="Workshop" type="Node3D" parent="." unique_id=1631122191]
 
-[node name="Room" type="CSGCombiner3D" parent="Workshop" unique_id=1615506033]
+[node name="Room" type="CSGCombiner3D" parent="Workshop" unique_id=1615506033 groups=["suelo_teleport"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 1.5, 23.45308)
 use_collision = true
 
@@ -40,7 +43,7 @@ material = ExtResource("2_75asy")
 
 [node name="LobbyArea" type="Node3D" parent="." unique_id=1152818662]
 
-[node name="Room" type="CSGCombiner3D" parent="LobbyArea" unique_id=1180047290]
+[node name="Room" type="CSGCombiner3D" parent="LobbyArea" unique_id=1180047290 groups=["suelo_teleport"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 use_collision = true
 
@@ -64,5 +67,3 @@ material = ExtResource("1_3bpn7")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -30, -1.25, -29.8)
 size = Vector3(76, 0.01, 44)
 material = ExtResource("1_3bpn7")
-
-[node name="ExteriorZone" type="Node3D" parent="." unique_id=479790996]

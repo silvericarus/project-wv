@@ -9,9 +9,18 @@
 [ext_resource type="Script" uid="uid://c7axjrhtl2ryo" path="res://Scripts/xr_pinch_grabber.gd" id="4_21xkr"]
 [ext_resource type="PackedScene" uid="uid://b3trcqf07qw3" path="res://Scenes/right_hand_menu.tscn" id="6_344ge"]
 [ext_resource type="Script" uid="uid://buuyqy18wv724" path="res://Scripts/xr_right_hand_menu.gd" id="7_ynf5e"]
-[ext_resource type="Texture2D" uid="uid://n7xdifosc1km" path="res://Images/floor_tile.png" id="9_d1ilt"]
+[ext_resource type="Script" uid="uid://1lcsxsxi3v0v" path="res://Scripts/vr_locomotion.gd" id="9_6iyac"]
+[ext_resource type="Script" uid="uid://gh18sy64cf5c" path="res://Scripts/vr_teleport.gd" id="10_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://dh2clb8t3lg4w" path="res://Scenes/physics_cube.tscn" id="11_d1ilt"]
 [ext_resource type="PackedScene" uid="uid://duliku25k4bdp" path="res://Scenes/main_lobby_temp.tscn" id="12_6iyac"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_owum4"]
+radius = 0.3
+height = 1.75
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_owum4"]
+radius = 0.3
+height = 1.75
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjgbg"]
 albedo_color = Color(1, 0.50980395, 0, 1)
@@ -38,16 +47,6 @@ albedo_color = Color(0, 0.47058824, 1, 1)
 radius = 0.03
 height = 0.06
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hptm8"]
-albedo_texture = ExtResource("9_d1ilt")
-uv1_triplanar = true
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_owum4"]
-size = Vector2(8, 8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_owum4"]
-size = Vector3(8, 0.2, 8)
-
 [node name="Main" type="Node3D" unique_id=2045035479]
 script = ExtResource("1_jjgbg")
 
@@ -58,8 +57,17 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("2_bo1nx")
 
+[node name="VRBody" type="CharacterBody3D" parent="XROrigin3D" unique_id=462691750]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/VRBody" unique_id=1095053253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1250007, 0)
+shape = SubResource("CapsuleShape3D_owum4")
+
+[node name="DebugShape" type="MeshInstance3D" parent="XROrigin3D/VRBody" unique_id=241054954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1250007, 0)
+mesh = SubResource("CapsuleMesh_owum4")
+
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1870584449]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
 [node name="LeftHand" type="XRController3D" parent="XROrigin3D" unique_id=605557091]
 tracker = &"left_hand"
@@ -117,16 +125,15 @@ right_controller = NodePath("../RightHand")
 right_hand = NodePath("../TrackerRightHand")
 camera = NodePath("../XRCamera3D")
 
-[node name="FloorBody" type="StaticBody3D" parent="." unique_id=1611010329]
-collision_mask = 3
+[node name="VRLocomotion" type="Node" parent="XROrigin3D" unique_id=288373142 node_paths=PackedStringArray("left_controller", "floor_spawn", "right_controller", "right_hand_menu")]
+script = ExtResource("9_6iyac")
+left_controller = NodePath("../LeftHand")
+floor_spawn = NodePath("../../MainLobbyTemp/FloorSpawn")
+right_controller = NodePath("../RightHand")
+right_hand_menu = NodePath("../RightHandMenu")
 
-[node name="Floor" type="MeshInstance3D" parent="FloorBody" unique_id=1633236196]
-material_override = SubResource("StandardMaterial3D_hptm8")
-mesh = SubResource("PlaneMesh_owum4")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorBody" unique_id=95454862]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-shape = SubResource("BoxShape3D_owum4")
+[node name="Teleport" type="Node3D" parent="XROrigin3D/VRLocomotion" unique_id=1951539091]
+script = ExtResource("10_fdnlq")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1593281035]
 transform = Transform3D(0.8660254, 0.43301272, -0.25, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.4330127, 0, 8.738279, 0)

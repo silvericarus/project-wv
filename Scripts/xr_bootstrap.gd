@@ -14,7 +14,6 @@ func _setup_xr() -> void:
 		return
 
 	get_viewport().use_xr = true
-	print("OpenXR inicializado. Comprueba la imagen en el visor.")
 
 
 func _enter_tree() -> void:

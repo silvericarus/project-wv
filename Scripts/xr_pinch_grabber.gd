@@ -15,8 +15,7 @@ var _pending_action: PendingAction = PendingAction.NONE
 
 func _release(cancelled: bool) -> void:
 	if is_instance_valid(_held_body):
-		if _held_body.release(self, cancelled):
-			print(_hand.name, ": objeto soltado", " (cancelado)" if cancelled else "")
+		_held_body.release(self, cancelled)
 	_held_body = null
 
 
@@ -66,7 +65,6 @@ func _try_grab_nearby() -> void:
 
 	if nearest != null and nearest.try_grab(self):
 		_held_body = nearest
-		print(_hand.name, ": objeto agarrado: ", nearest.name)
 
 
 func _on_pinch_started() -> void:
@@ -121,4 +119,3 @@ func _physics_process(_delta: float) -> void:
 
 func _exit_tree() -> void:
 	_release(true)
-
