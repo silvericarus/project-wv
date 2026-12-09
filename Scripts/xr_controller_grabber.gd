@@ -1,6 +1,5 @@
 extends "xr_pinch_grabber.gd"
 
-@export var grab_action: StringName = &"grip"
 @export_range(0.0, 1.0, 0.01) var press_threshold: float = 0.7
 @export_range(0.0, 1.0, 0.01) var release_threshold: float = 0.3
 
@@ -10,6 +9,8 @@ var _needs_release: bool = true
 
 
 func _optical_hands_active() -> bool:
+	if not Controls.gestos_experimentales:
+		return false
 	if _origin.has_method("_has_hand_data"):
 		for child in _origin.get_children():
 			if child is XRNode3D and not child is XRController3D:
@@ -48,11 +49,9 @@ func _poll_grab(value: float) -> void:
 	if not _squeezed and value >= press_threshold:
 		_squeezed = true
 		_pending_action = PendingAction.GRAB
-		print(_controller.name, ": agarre pulsado")
 	elif _squeezed and value <= release_threshold:
 		_squeezed = false
 		_pending_action = PendingAction.RELEASE
-		print(_controller.name, ": agarre liberado")
 
 
 func _ready() -> void:
@@ -77,12 +76,14 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not _update_anchor():
+	var accion := "agarrar_izquierda" if _controller.tracker == &"left_hand" else "agarrar_derecha"
+	var emisor := Controls.mando_para(accion, _origin)
+
+	if not _update_anchor() or emisor == null or not emisor.get_is_active():
 		_squeezed = false
 		_needs_release = true
 		_pending_action = PendingAction.CANCEL
 	else:
-		_poll_grab(_controller.get_float(grab_action))
+		_poll_grab(emisor.get_float(Controls.entrada_mando(accion)))
 
 	super._physics_process(delta)
-

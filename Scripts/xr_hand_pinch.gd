@@ -26,7 +26,6 @@ func _cancel_pinch() -> void:
 	_needs_open_hand = true
 	if _pinching:
 		_set_pinching(false)
-		print(name, ": pinza cancelada por pérdida de seguimiento o foco")
 		pinch_cancelled.emit()
 
 
@@ -58,11 +57,9 @@ func _update_pinch(hand_tracker: XRHandTracker) -> void:
 
 	if not _pinching and distance <= pinch_distance:
 		_set_pinching(true)
-		print(name, ": pinza iniciada")
 		pinch_started.emit()
 	elif _pinching and distance >= release_distance:
 		_set_pinching(false)
-		print(name, ": pinza liberada")
 		pinch_released.emit()
 
 
@@ -81,6 +78,9 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if not Controls.gestos_experimentales:
+		_cancel_pinch()
+		return
 	if _openxr == null or not _openxr.is_initialized():
 		_cancel_pinch()
 		return
@@ -90,4 +90,3 @@ func _process(_delta: float) -> void:
 
 	var hand_tracker := XRServer.get_tracker(tracker) as XRHandTracker
 	_update_pinch(hand_tracker)
-
