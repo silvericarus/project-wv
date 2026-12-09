@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Controls="*uid://3tlbdiow6bis"
+Tools="*uid://b2044bd3jr4n5"
 
 [editor_plugins]
 

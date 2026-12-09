@@ -121,6 +121,8 @@ func _ready() -> void:
 	material.albedo_texture = menu_viewport.get_texture()
 	display.material_override = material
 
+	mode_selected.connect(Tools.select_mode)
+	
 	for index in range(_buttons.size()):
 		_buttons[index].pressed.connect(_choose_mode.bind(index))
 

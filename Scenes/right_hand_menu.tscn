@@ -1,23 +1,9 @@
 [gd_scene format=3 uid="uid://b3trcqf07qw3"]
 
+[ext_resource type="PackedScene" uid="uid://louduqjviqeg" path="res://Scenes/tools_menu.tscn" id="1_ocu00"]
+
 [sub_resource type="QuadMesh" id="Quad_panel"]
 size = Vector2(0.36, 0.27)
-
-[sub_resource type="StyleBoxFlat" id="Style_panel"]
-content_margin_left = 24.0
-content_margin_top = 24.0
-content_margin_right = 24.0
-content_margin_bottom = 24.0
-bg_color = Color(0.025, 0.045, 0.065, 0.98)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.15, 0.65, 0.8, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
 
 [node name="RightHandMenu" type="Node3D" unique_id=1504659679]
 
@@ -31,51 +17,4 @@ transparent_bg = true
 size = Vector2i(640, 480)
 render_target_update_mode = 0
 
-[node name="UI" type="PanelContainer" parent="MenuViewport" unique_id=152669766]
-offset_right = 640.0
-offset_bottom = 480.0
-theme_override_styles/panel = SubResource("Style_panel")
-
-[node name="Layout" type="VBoxContainer" parent="MenuViewport/UI" unique_id=362646576]
-layout_mode = 2
-theme_override_constants/separation = 24
-alignment = 1
-
-[node name="Title" type="Label" parent="MenuViewport/UI/Layout" unique_id=1743564325]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.97, 1, 1)
-theme_override_font_sizes/font_size = 34
-text = "CREACIÓN DE OBJETOS"
-horizontal_alignment = 1
-
-[node name="Modes" type="VBoxContainer" parent="MenuViewport/UI/Layout" unique_id=1952624682]
-layout_mode = 2
-
-[node name="Creation" type="Button" parent="MenuViewport/UI/Layout/Modes" unique_id=1777977704]
-layout_mode = 2
-toggle_mode = true
-text = "Creación"
-
-[node name="Edition" type="Button" parent="MenuViewport/UI/Layout/Modes" unique_id=1599605335]
-layout_mode = 2
-toggle_mode = true
-text = "Edición"
-
-[node name="Deletion" type="Button" parent="MenuViewport/UI/Layout/Modes" unique_id=501969245]
-layout_mode = 2
-toggle_mode = true
-text = "Eliminación"
-
-[node name="ActiveMode" type="Label" parent="MenuViewport/UI/Layout" unique_id=2009213926]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.76, 0.83, 1)
-theme_override_font_sizes/font_size = 24
-text = "Modo activo: Ninguno"
-horizontal_alignment = 1
-
-[node name="Hint" type="Label" parent="MenuViewport/UI/Layout" unique_id=288293769]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.76, 0.83, 1)
-theme_override_font_sizes/font_size = 24
-text = "B · Cerrar"
-horizontal_alignment = 1
+[node name="UI" parent="MenuViewport" unique_id=1119504837 instance=ExtResource("1_ocu00")]

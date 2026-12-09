@@ -9,7 +9,7 @@ extends CharacterBody3D
 @onready var reach: RayCast3D = $Camera3D/RayCast3D
 @onready var reticle: ColorRect = $HUD/Reticle
 @onready var tools_menu: PanelContainer = $HUD/ToolsMenu
-@onready var modes: VBoxContainer = $HUD/ToolsMenu/Modes
+@onready var modes: VBoxContainer = $HUD/ToolsMenu/Modes/Layout/Modes
 @onready var shapes: VBoxContainer = $HUD/ToolsMenu/Shapes
 
 var cube_requested: bool = false
@@ -17,7 +17,7 @@ var held_object: XRGrabbable
 
 func _ready() -> void:
 	reach.add_exception(self)
-	modes.get_node("CreationButton").pressed.connect(_show_shapes.bind(true))
+	modes.get_node("Creation").pressed.connect(_show_shapes.bind(true))
 	shapes.get_node("BackButton").pressed.connect(_show_shapes.bind(false))
 	shapes.get_node("CubeButton").pressed.connect(_on_cube_pressed)
 	

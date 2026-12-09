@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://louduqjviqeg"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.025, 0.045, 0.065, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.65, 0.8, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="UI" type="PanelContainer" unique_id=1119504837]
+offset_right = 640.0
+offset_bottom = 480.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Layout" type="VBoxContainer" parent="." unique_id=1676396030]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Title" type="Label" parent="Layout" unique_id=1568006632]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "CREACIÓN DE OBJETOS"
+horizontal_alignment = 1
+
+[node name="Modes" type="VBoxContainer" parent="Layout" unique_id=1128243385]
+layout_mode = 2
+
+[node name="Creation" type="Button" parent="Layout/Modes" unique_id=1046958398]
+layout_mode = 2
+toggle_mode = true
+text = "Creación"
+
+[node name="Edition" type="Button" parent="Layout/Modes" unique_id=1417740952]
+layout_mode = 2
+toggle_mode = true
+text = "Edición"
+
+[node name="Deletion" type="Button" parent="Layout/Modes" unique_id=1794992661]
+layout_mode = 2
+toggle_mode = true
+text = "Eliminación"
+
+[node name="ActiveMode" type="Label" parent="Layout" unique_id=960236060]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.76, 0.83, 1)
+theme_override_font_sizes/font_size = 24
+text = "Modo activo: Ninguno"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Layout" unique_id=683032453]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.76, 0.83, 1)
+theme_override_font_sizes/font_size = 24
+text = "B · Cerrar"
+horizontal_alignment = 1
